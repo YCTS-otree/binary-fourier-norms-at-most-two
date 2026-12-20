@@ -1,0 +1,636 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,pdfauthor={GPT 6.3 Astra, Churui Ou},pdftitle={Integer-Valued Functions of Fourier Algebra Norm at Most Two on Binary Vector Spaces}]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\F}{\mathbb F_2}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{\bfseries\Large Integer-Valued Functions of Fourier Algebra Norm\\ at Most Two on Binary Vector Spaces}
+\author{GPT 6.3 Astra \and Churui Ou}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For nonzero integer-valued functions on finite binary vector spaces, we show that the Fourier algebra norms below two are precisely $2-2^{-r}$, $r=0,1,\ldots$. We classify the functions, give the sharp minimum in each reduced dimension at least two, and determine the best weighted agreement of their Fourier signs with polynomial phases of each positive degree. At norm two each function either is a sum of two characters restricted to affine subspaces, each with an optional overall sign, or has dimension at most seven after restriction to the affine span of its support and removal of signed periods. A seven-dimensional example shows sharpness.
+\end{abstract}
+
+\section{Introduction and statements}
+On $G=\F^n$ write $G^*$ for its linear dual and set
+\[
+ \chi_\xi(x)=(-1)^{\xi(x)},\qquad
+ \widehat f(\xi)=\mathbb E_{x\in G} f(x)\chi_\xi(x),\qquad
+ A(f)=\|f\|_A=\sum_{\xi\in G^*}|\widehat f(\xi)|.
+\]
+The expectation is uniform. On an affine space we choose an origin and use its direction space. Changing that origin only changes Fourier signs by a character.
+A punctured space of order $N\ge2$ has indicator norm $2-2/N$. The coefficient at zero is $1-1/N$ and the other magnitudes are $1/N$. The same numbers occur in the classical off-diagonal Schur multiplier computation attributed to Bhatia, Choi and Davis in \cite[Example 4.6]{DD}. Do these examples exhaust the possible \emph{values} below two, even with integer signs and arbitrary dimension?
+
+Green and Sanders \cite[Proposition 1.2]{GS} record the elementary gap below $3/2$ for indicators on binary groups. Small-norm idempotent results of Saeki and Mudge--Pham concern indicators under Fourier duality \cite{MP}. Quantitative coset decompositions \cite{GS,Sanders} give broader structural information. The integer-valued bound in \cite[Theorem 1.6]{Car} also controls the number of signed cosets in a decomposition. At norm two such bounds do not give a two-term result with a sharp dimension alternative. Here the sharp thresholds, signs and reduced dimension matter. For example, a six-point affine circuit with negative sign product has norm $3/2$, but its unsigned indicator has norm $9/4$. Taking absolute values can leave the range in question.
+
+A \emph{flat} is a nonempty affine subspace. A \emph{signed flat} is $\pm\chi_\xi 1_L$ for a flat $L$. We allow affine isomorphisms, global sign changes, character multiplication, pullback through surjective linear maps and extension by zero from a flat, as well as their inverses when defined. We refer to these operations as equivalence. For $f\ne0$, restrict to the affine span of its support, choose an origin there and put
+\[
+ P_f=\{h:f(x+h)=\epsilon_h f(x)\ \text{for all }x,\ 
+                  \text{for some }\epsilon_h\in\{1,-1\}\}.
+\]
+This is a subspace and $\epsilon$ is a character, by uniqueness and composition. Twist by a character extending it and descend to the quotient by $P_f$. Write $n_*$ for the dimension of that quotient. No new signed period survives, since any such period would lift. The zero function alone has norm zero and is left out of all the statements below.
+\begin{thm}[Strict classification]\label{strict}
+For nonzero $f:G\to\mathbb Z$ with $A(f)<2$, the following list is exhaustive up to equivalence. Every listed example has the indicated norm. Values off the specified support are zero.
+\begin{enumerate}
+\item A single point of value one, of norm one.
+\item A set of points with values in $\{1,-1\}$ as follows. A circuit is a minimally affinely dependent set.
+\[
+\begin{array}{lcc}
+\toprule
+\text{Support}&\text{Product of signs}&A(f)\\ \midrule
+3\text{ or }4\text{ affinely independent points}&\text{either}&3/2\\
+5\text{ or }6\text{ affinely independent points}&\text{either}&15/8\\
+6\text{-point circuit}&-1&3/2\\
+8\text{-point circuit}&+1&15/8\\ \bottomrule
+\end{array}
+\]
+\item On $H\oplus V$ let $|H|=q\ge4$ and let $D$ be an affine hyperplane of $V$ missing zero, of size $d$. Choose $T\subseteq D$, either empty with $d\le q$, or a singleton with $d\le2q$. Then
+\begin{equation}\label{model}
+ f(x,y)=1_{\{0\}}(y)+1_{\{0\}}(x)1_D(y)-1_T(y),
+ \qquad A(f)=2-1/q.
+\end{equation}
+\end{enumerate}
+\end{thm}
+
+\begin{cor}\label{dim}
+Over all dimensions, the positive norms below two are precisely $2-2^{-r}$ for integers $r\ge0$. For fixed reduced dimension $n_*\ge2$ the least norm of a nonzero integer function is
+\[
+ 2-2^{-\max(1,\lceil(n_*-2)/2\rceil)} .
+\]
+\end{cor}
+
+\begin{thm}[Endpoint]\label{end}
+If $f:G\to\mathbb Z$ and $A(f)=2$, then $f$ is a sum of two signed flats or $n_*\le7$. There exists a function with $n_*=7$ and no such decomposition.
+\end{thm}
+
+The alternatives overlap, as twice a point indicator shows. The theorem bounds the dimension of the exceptions without listing them. In reduced dimension zero one has an integer on a point. Reduced dimension one is impossible below two, since two nonzero entries of equal magnitude have a signed period. At the endpoint the vector $(1,2)$ does have reduced dimension one.
+For integers $s\ge1$ set
+\[
+ M_s(f)=\max_{\deg_{\F} P\le s}\left|\sum_{\xi\in G^*}\widehat f(\xi)(-1)^{P(\xi)}\right|,
+\]
+with $P$ a multilinear binary polynomial on the dual, including a possible constant. All frequencies, including zero, enter the sum. Vanishing coefficients impose no sign constraint.
+
+\begin{thm}[Polynomial phases]\label{phase}
+For a nonzero integer function with $A(f)<2$,
+\[
+ M_s(f)=\min\{A(f),2-2^{1-s}\}.
+\]
+At $A(f)=2-2^{-r}$ with $r\ge1$ the least degree interpolating all nonzero Fourier signs is $r+1$. At norm one an affine phase suffices and a constant suffices exactly when the nonzero coefficients have a common sign. The minimum absolute spectral mass in error is $(A(f)-M_s(f))/2$.
+\end{thm}
+
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule
+Result & Main ingredients used below\\\midrule
+Theorem~\ref{strict} & Plane gap, parallel sections, minimal circuits\\
+Corollary~\ref{dim} & Theorem~\ref{strict} and removal of periods\\
+Theorem~\ref{end} & Theorem~\ref{strict}, equality in inversion, integral lattices\\
+Theorem~\ref{phase} & Theorem~\ref{strict}, binary polynomial weights and quadratic rank\\
+Corollary~\ref{glue} & Theorem~\ref{end} and affine interpolation\\
+\bottomrule
+\end{tabular}
+\end{center}
+All proofs are given below. The computations in the accompanying files are checks only.
+
+\section{The strict interval}\subsection{A gap on planes}
+
+Fourier inversion gives $\|f\|_\infty\le\|f\|_A$, so an integer function of norm below two takes values in $\{0,1,-1\}$. Restriction to an affine subspace cannot increase the norm since characters restrict to signed characters and the triangle inequality applies. Extension by zero preserves it since each coefficient is divided by the index and repeated that many times in absolute value. Pullback along a surjective linear map inserts zeros in the transform. The other allowed operations permute coefficients or preserve their magnitudes.
+
+On an affine plane, four signs with product $-1$ have norm two. Any three nonzero signs and a zero have norm $3/2$, as can be checked by a four-term transform. A function with values $\pm1$ on an affine space and no odd-signed plane is a signed character there. After translation and normalization at zero, the parallelogram identity gives multiplicativity. A nonempty support which is not affine contains three vertices of a plane missing its fourth. Indeed, if translated to contain zero, closure under completing such triples gives closure under addition. Thus a nonzero ternary function either has norm at least $3/2$ or is a signed character on an affine support, of norm one. This uses the plane argument of Green and Sanders, \cite[Proposition 1.2]{GS}, for the indicator gap, with the elementary sign check just given.
+
+\subsection{A largest flat and the common quotient}
+
+For the rest of the proof of Theorem~\ref{strict}, suppose $0<A(f)<2$.
+Choose an affine subspace of \textbf{maximum cardinality} in the support. Normalize it to a linear space $H$ with constant value one by translation and an extended signed character. If this is the whole support, the constant descends to a point, giving Case 1. Otherwise $|H|\ge2$. Split $G=H\times V$.
+
+For $\xi\in H^*$ put
+\[
+ F_\xi(y)=|H|^{-1}\sum_{x\in H} f(x,y)\chi_\xi(x).
+\]
+Then $\|f\|_A=\sum_\xi\|F_\xi\|_A$ and $\|F_0\|_A\ge F_0(0)=1$. Thus the sum for $\xi\ne0$ is strictly below one. Indeed the Fourier transform of each row in $y$ gives the corresponding block of the full transform. On any other nonempty parallel section the signs are constant, since a pair of opposite signs and a pair in $H$ with the same difference would form an odd-signed plane. Its support $B$ is proper by maximality. The nonconstant Fourier mass of $1_B$ is below one, by $\|F_\xi\|_A\ge |F_\xi(y)|$. The smaller of $B,H\setminus B$ has the same nonconstant mass and density at most $1/2$. Its indicator has norm below $3/2$, so this smaller side is an affine flat.
+
+In such a section the magnitudes on nonzero frequencies are $1/|K|$ on $K\setminus\{0\}$ and zero elsewhere, where $K$ is the annihilator of the direction of the smaller flat. All the $K$ coincide. In fact, take two distinct ones of sizes $a\le b$. Their pointwise maximum on nonzero frequencies sums to
+\[
+ 1-1/a+1-|K_1\cap K_2|/b \ \ge\ 1-1/a+1/2\ \ge\ 1.
+\]
+Here distinct subgroups of orders $a\le b$ intersect in at most $b/2$ points. This would exhaust the strict budget. The shared annihilator therefore gives a common translation period space $K^\perp$ of every section. Quotient by the common direction in $H$ and use the same letters for the resulting spaces. The normalized flat is still largest since any larger support flat lifts to a larger one before quotienting. Its size is now $q=|K|$. Every other nonempty section is a singleton or the complement of one. If $q=2$, there is no plane in the support and the plane-free argument below applies.
+
+\subsection{Rigidity for larger flats}
+
+Assume now $q\ge4$. Let $D\subseteq V\setminus\{0\}$ be the indices of the other nonempty sections, and $T\subseteq D$ those of co-singletons. On $D$ write
+\[
+ f(x,y)=\epsilon(y)(1_{x=b(y)}-1_T(y)),\qquad \epsilon(y)\in\{\pm1\}.
+\]
+The phase $\epsilon$ is the negative of the section sign on $T$. For every nonprincipal frequency, $qF_\xi$ is supported precisely on $D$, with values $\epsilon(y)\chi_\xi(b(y))$ there. These $q-1$ functions have total norm strictly below $q$. If $D$ were not affine the total would be at least $3(q-1)/2>q$. Hence $D$ is affine. Replacing $V$ by the linear span of $D$ makes $D$ a hyperplane off zero. Each of the functions has norm at least one, hence individually less than two, so each restricts to a signed character on $D$.
+
+Choose three nonzero frequencies summing to zero. The product of their three phases on $D$ is $\epsilon$, so $\epsilon$ and all $\chi_\xi(b(y))$ are signed characters there. Thus $b$ is affine on $D$. Because $D$ avoids zero, the phase extends to a character of $V$ and $b$ extends to a linear map on $V$ (extend on a basis of the direction and one point of $D$). A character twist and a shear give the formula in Case 3.
+
+The nonprincipal terms now have total norm $(q-1)/q$. Consequently the principal term $F_0=1_{\{0\}}+q^{-1}1_D-1_T$ has norm below $1+1/q$. Restricting it to $D$ and subtracting the constant there yields
+$\|1_T\|_{A(D)}<1+2/q\le3/2$.
+Here the affine space carries the norm of its direction via any translation. Thus $T$ is either empty or affine.
+
+Write $D=w+U$, $|U|=d$. For each character $\eta$ on $U$ take the unnormalized sum
+\[
+ R_\eta=\sum_{u\in U}(1/q-1_T(w+u))\chi_\eta(u).
+\]
+Its two extensions to $V$ contribute $(|1+R_\eta|+|1-R_\eta|)/(2d)$ to the principal norm. Hence
+\[
+ d(\|F_0\|_A-1)=\sum_{\eta}(|R_\eta|-1)_+ < d/q .
+\]
+For nonempty affine $T$ of size $t$ the right hand sum equals
+\[
+ (|d/q-t|-1)_+ +(d/t-1)(t-1)
+ \ \ge\ d(1-1/t-1/q).
+\]
+If $t\ge2$ this is at least $d/q$, impossible.
+
+For $T$ empty the support contains $\{0\}\times D$, giving $d\le q$. For $t=1$ and $d\ge2$ it contains a flat of size $d/2$ there by avoiding the exceptional point, giving $d\le2q$, also true for $d=1$. Conversely, for either allowed case every $|R_\eta|\le1$. The principal term has norm exactly one, proving the claimed norm and the converse.
+
+\subsection{Supports containing no affine plane}
+
+An affine dependence over the binary field is a nonempty even subset of sum zero. On affinely independent points, evaluating a random character multiplied by an independent random sign produces independent uniform signs. On a circuit the only constraint is that their product equals one. These facts follow from the ranks of the columns $(1,x)$ over $\mathbb F_2$. Including function signs changes the required product to their product $\sigma$. Thus the norm, the mean absolute value of the unnormalized character sum, is
+\[
+ A_m=2^{-m}\sum_{j=0}^m \binom mj |m-2j|
+\]
+on $m$ independent points. On a circuit use only $(-1)^j=\sigma$ and double the factor. The independent values for $m=1,\ldots,7$ are $1,1,3/2,3/2,15/8,15/8,35/16$. The circuit values for signs $(+,-)$ are $(9/4,3/2)$ at six points and $(15/8,5/2)$ at eight.
+
+One or two points give a signed flat. Independent sets of three through six points give the entries in Case 2.
+A shortest circuit must have size at least six. If all circuits have size at least ten, or none exist, seven support points would be independent with no other support point in their affine span. Indeed, another would be an odd sum of these seven points, giving a dependence of size at most eight. Restriction contradicts $A_7>2$.
+
+For a shortest circuit of size $m=6$ or $8$, an extra point in its affine span is an odd sum of at most $m/2$ of its points, by taking the complementary subset if necessary. This would give a shorter dependence. Restricting to the span therefore forces the product sign in the table. If there is a support point outside this span, adjoin it to the circuit. A second point of the support in the enlarged span but outside the old one would differ from the new point by an even sum of at most $m/2$ circuit points. This gives a dependence of size at most $2+m/2<m$. Thus the enlarged span contains exactly one additional support point. Its independent sign increases the mean absolute sum by the probability that the circuit sum is zero, namely $20/32$ or $70/128$. Both new means exceed two. This proves exhaustiveness and completes the proof.
+
+\section{Reduction and the sharp minimum}
+The listed values all have the asserted form. The punctured spaces of order $2^{r+1}$ supply all of them, even among indicators. We prove the dimension assertion of Corollary~\ref{dim}.
+
+To see that reduction is intrinsic, restrict to the affine span of the support. Let $P$ consist of translations taking the function to itself or its negative. The signed multipliers form a character of this subgroup since the function is nonzero. After a character twist extending it, quotient by $P$. Call the resulting dimension $n_*$. Both $n_*$ and the size of the reduced support are invariant under the allowed operations. For a quotient pullback the affine span and the signed period subgroup both pull back. A modulation changes only the period signs.
+
+The models with at least three points in Case 2 have no nontrivial signed period since a nonzero period would give two distinct parallel pairs in the support. In Case 3 a period must preserve the unique full $H$-section and then a singleton or co-singleton section, so is trivial. These models have full affine span in the indicated spaces. Case 3 has $2^{n_*}=2qd$ and support size $q+d+|T|(q-2)$. Thus the norm, reduced dimension and reduced support size recover $q,d,|T|$ in this case. This list describes equivalence classes, not a unique choice of coordinates. All singleton choices are equivalent by a linear change preserving $D$.
+
+For each $n_*\ge2$ the least norm among nonzero integer functions of that reduced dimension is
+\[
+ 2-2^{-\max(1,\lceil(n_*-2)/2\rceil)} .
+\]
+In Case 3 use $2^{n_*}\le4q^2$. In Case 2 check the table using dimensions $m-1$ for $m$ independent points and $m-2$ for a circuit. Larger norms at or above two cannot decrease the minimum. For dimensions two, three and four take independent triples, independent quadruples and a negative six-circuit respectively. For $n_*\ge5$ take $q=2^{\lceil(n_*-2)/2\rceil}$, $d=2^{n_*-1}/q$ and a singleton $T$. Here $d=q$ or $2q$ according as $n_*$ is odd or even, so the parameters are allowed.
+
+\section{The endpoint dichotomy}
+Restriction to the support span, twisting, and descent preserve the
+norm. A two-flat expression obtained after reduction pulls back,
+untwists and extends by zero term by term. We may therefore assume
+full affine span and no nonzero signed period. Write $\chi_\xi(x)=(-1)^{\xi(x)}$.
+Call a function positive definite if its Fourier coefficients are
+nonnegative. Restriction to a linear subspace preserves positive definiteness by summing coefficients over the fibers of the dual restriction map. Multiplication by a character permutes coefficients, and descent along periods drops zeros. By inversion $|f|\le2$.
+
+\subsection{A value of magnitude two}
+
+Translate and change sign so $f(0)=2$. Equality in inversion makes
+$f$ positive definite. Write $b_\xi=\widehat f(\xi)$ and let $m$
+be the size of its spectral support. The supported frequencies
+affinely span the dual, since a hyperplane containing them would
+give a signed period. If $m\le8$ we have $n_*\le m-1\le7$.
+
+For $m\ge9$ take $v_x=(\sqrt{b_\xi}\chi_\xi(x))_{\xi:b_\xi>0}$.
+These vectors span by orthogonality, have squared length two, and
+have integral inner products $f(x+y)$. The graph joining
+nonorthogonal vectors is connected since the support contains zero and spans, and paths in this graph add generators from that support.
+Their integral span is an even positive definite lattice, discrete
+since every nonzero vector has squared length at least two.
+The lattice is generated by its roots (vectors of squared length two).
+It is irreducible by connectedness. The diagonal translation maps
+$T_t v_x=v_{x+t}$ act by lattice isometries.
+
+The Gram matrix minus twice the identity is a signed adjacency matrix of least eigenvalue at least $-2$: another value of magnitude two would give a signed period by equality in inversion. For the classical representation theorem for such graphs see \cite[Theorem 4.7]{JP}. We include the lattice argument since the action by translations matters here.
+
+By the classical ADE classification of root lattices (compare \cite{ADE}),
+in this rank it is $A_m$ or $D_m$. For clarity the needed classification
+follows by choosing a linear functional nonzero on all roots and taking
+the positive roots indecomposable into two positive roots. These simple
+roots generate by descent and have pairwise inner products zero or
+minus one since inner product one gives a root difference. They are
+independent since a dependence would equate positive combinations
+on disjoint sets with nonpositive inner product. Their graph has
+positive definite matrix $2I-\mathrm{Adj}$ and is connected since
+each root belongs to a single component by evenness. A cycle, a
+four-leaf star or two branch points joined by a path contradict
+positivity by testing respectively ones, a center of weight two
+with leaves one, or weights two along the path including its ends
+and one at four off-path neighbors. On each of these vectors the quadratic form is at most zero. Thus the diagram is a path
+or has three arms of lengths $a\le b\le c$. The Schur complement
+at the center requires
+$1/(a+1)+1/(b+1)+1/(c+1)>1$, since the determinant of a path
+matrix of size $k$ is $k+1$ by recurrence. For rank at least nine
+this forces $a=b=1$. Indeed $a\ge2$ fails the strict inequality, and $a=1,b\ge2$ gives $b=2,c\le4$ and rank at most eight. These diagrams give the usual $A,D$ lattices
+by consecutive coordinate differences, adjoining the sum of the
+last two coordinate vectors for $D$.
+
+In either realization every lattice isometry acts by a signed coordinate permutation. For $D_m$ the
+lattice consists of integer vectors of even sum. Its dual consists
+of the integers and their translate by the all-halves vector,
+so its shortest vectors are the signed coordinate vectors. For
+$A_m$ use the integer vectors of sum zero in $m+1$ coordinates.
+The root lines are edges of a complete graph, nonorthogonal
+exactly for meeting edges. The largest cliques of meeting edges
+are stars, since a family without common vertex fits in a triangle.
+This recovers a coordinate permutation. After its removal the signs
+on the lines agree by nonorthogonality. The extension is unique
+and respects composition.
+
+The two nonzero coordinates of the root $v_0$ lie in distinct orbits. Otherwise an
+involution taking one to the other swaps them, so by commutativity
+all translated pairs are identical or disjoint. Connectedness
+would force just one pair, contradicting the rank. Consequently
+$\langle v_0,T_x v_0\rangle$ is the sum of the two coordinate
+stabilizer indicators, each twisted by the sign character of
+that stabilizer. These characters extend to $G$.
+
+\subsection{A full plane with odd sign product}
+
+Now the function is ternary. Suppose there is a plane with four
+nonzero values of product $-1$. Translate this plane to $H$ and
+write $G=H\oplus Y$. For each $i\in H^*$ choose $\epsilon_i$ so
+\[
+ g_i(y)=\epsilon_i\sum_{x\in H} f(x,y)\chi_i(x),\qquad g_i(0)=2 .
+\]
+The four signs $\epsilon_i$ have product $-1$ by the four-term transform. Since
+$\sum_i\|g_i\|_A=8$, each row is positive definite. The set
+$K_i=\{y:|g_i(y)|=2\}$ is a subspace of signed periods by equality
+in inversion. No section has three occupied points, since their
+signs would extend to a signed character and give magnitude three.
+Full sections have odd sign product and exactly four magnitudes
+two. A two-point section gives two magnitudes two and two zeros,
+and a singleton gives four ones in absolute value.
+
+Thus each point lies in an even number of the four $K_i$.
+Their common intersection is zero. Indeed a common element
+induces four period signs whose product is positive by comparing
+its full section with the base section. Any such pattern on $H^*$
+is a signed character, so inversion gives a signed translation
+period of $f$ with this exterior component. Reduction forces that component to be zero. Triple intersections
+are also zero.
+
+For each $K_i$, its three intersections with the other spaces
+partition its nonzero points. If two parts are nonempty then all
+three are lines. Fix a nonzero vector from one part. Adding it to
+nonzero vectors in another part gives vectors in the third, so two
+distinct choices would have a nonzero sum in two parts.
+
+If no singleton occurs, draw an edge for each nonzero intersection.
+Index degrees are zero, one or three. When all degrees are at most
+one we can pair equal spaces (isolated indices give zero spaces).
+For each pair the inverse sum is a signed flat. Indeed the two
+terms on $H\times K_i$ are each half a signed character and agree
+on an affine hyperplane there. Otherwise there is a degree-three
+vertex. The graph is a star or complete, since two degree-three
+vertices force the others to have degree at least two. The spaces
+then span at most three dimensions. In the star the leaves are
+lines of the central plane. In the complete case two planes span
+a three-space containing the others by their intersections.
+The support projects inside their span, so $\dim G\le 2+3$.
+
+Otherwise let $S$ index the singleton sections. A section belongs to $S$ exactly when any one fixed row has magnitude one there. On $S$ the four
+$g_i$ have sign product $-1$. Thus $S$ is sum-free. Indeed for
+$a,b,a+b\in S$ a negative product in one row would admit a
+character on their plane making all three terms negative. This
+contradicts positivity since $2-3<0$. Four positive products
+contradict the joint sign.
+
+Fix one row. Twist away its period signs on $K_i$ and quotient by
+$K_i$. This is possible since $S$ is invariant under $K_i$ by
+the absolute values in this row. As $S$ is the full preimage of its image, any additive triple downstairs would lift to one in $S$. Thus the image is sum-free. The descended positive definite function takes two at zero,
+signs on the image and zero elsewhere. The Gram vectors indexed
+by the image are mutually orthogonal, each of squared length two
+and inner product $\pm1$ with the vector at zero. Bessel's
+inequality bounds the image size by four. If there are at least three points, choose any three. They are linearly independent by sum-freeness. Choose a character on their span making their three contributions negative. Pair sums
+are absent, so positivity requires the triple sum to be present.
+These four points exhaust the image and form an affine plane. With one or two points the image is affine as well.
+
+Consequently $S=w+P$ with $\operatorname{codim}_P K_i\le2$ for
+every $i$. Its span is $Y$ since all other nonempty sections
+project into $P$. If some two $K_i$ meet trivially, the sum of
+their dimensions gives $2\dim P-4\le\dim P$. Otherwise all four
+are planes by the partition argument, again giving $\dim P\le4$.
+Thus $\dim G=2+1+\dim P\le7$.
+
+\textbf{Sharpness.} Take $Y=P\oplus\langle w\rangle$ with $P=A\oplus B$
+the sum of two binary planes. Choose $K_i=A,A,B,B$ in index order
+and $\epsilon=(-1,1,1,1)$. For $p\in P$ set
+\[
+ g_i(p)=2\,1_{K_i}(p),\qquad
+ g_i(w+p)=(-1)^{1_{K_i}(p)+[i=0]},\qquad
+ f(x,y)=\tfrac14\sum_i\epsilon_i g_i(y)\chi_i(x).
+\]
+On $Y/K_i$ the second section has four signs of odd product,
+so all raw Walsh sums of the quotient row equal $2\pm2$. Thus each row
+is positive definite of norm two. Inversion gives integer values
+since there are zero, two or four active rows on $P$, with odd
+sign product after twisting when all four occur, and there are
+four signs of even product after twisting on $w+P$. Thus
+$\|f\|_A=2$, the base plane is odd and every section on $w+P$
+is a singleton. The support spans and the unique full section
+forces signed periods to lie in the base plane, which has none.
+A two-flat sum would have to cover the base plane disjointly
+since overlap gives even values. A single character cannot give
+an odd plane, so the two intersections are parallel lines. On
+every parallel plane the two intersections are empty or parallel
+lines, unable to produce a singleton. Indeed ternary support is the symmetric difference of the two flats even if their values cancel on overlaps, so every such section would have even size. This proves sharpness.
+
+\subsection{Ternary functions with no odd plane}
+
+Choose a maximum-cardinality support flat, normalize it to a space
+$H$ with all values one and split $G=H\oplus Y$. All parallel
+sections have constant sign on their supports, since two opposite
+signs would give an odd plane with two points of $H$. Other nonempty
+sections are proper. The plane-free proof in the proof of Theorem~\ref{strict} still works at
+two. Its obstructions exceed two strictly and all surviving cases
+have smaller norm. Thus $|H|\ge4$.
+
+Write $F_\xi(y)=\mathbb E_{x\in H}f(x,y)\chi_\xi(x)$.
+Then $\sum_\xi\|F_\xi\|_A=2$ and $\|F_0\|_A\ge F_0(0)=1$.
+For any other nonempty section the smaller side of its support
+(the set or its complement in $H$) has indicator norm at most
+$1+1/2$. Indeed it uses at most the unit budget of nonprincipal
+frequencies and has density at most half. Each nonprincipal row
+costs at least the maximum absolute value of its entries.
+When these lower bounds sum to one we say the budget is saturated.
+In that case $F_0$ has nonnegative spectrum.
+
+Two observations will be used.
+\begin{itemize}
+
+\item The points where the absolute value of a nonzero row attains
+  its norm, if any, form an affine subspace. Translate and change
+  sign to obtain a positive definite function at zero. Equality
+  means all supported characters agree there, so the direction
+  of the flat consists of signed periods.
+\item For a function with nonnegative spectrum, value one at zero and
+  otherwise supported on an affine set $D$ off zero, the absolute
+  character sums over $D$ are at most one. Indeed we can flip
+  signs on $D$ by a character. Averaging the squares gives
+  $\sum_{y\in D}F(y)^2\le1$.
+
+\end{itemize}
+
+\subsubsection{Nonflat smaller side}
+
+Such a smaller side has density exactly half and norm $3/2$ by
+the plane gap. By Theorem~\ref{strict} its indicator is lifted from four
+independent points on three bits. The three-point model has density
+$3/4$ before zero extension, and a negative six-circuit cannot be
+made all positive. The nonconstant spectrum of zero and three
+unit vectors is an affine plane of four frequencies off zero,
+of magnitude $1/4$ each. This saturates the budget. No flat smaller
+side fits. A codimension-one flat requires a coefficient of magnitude
+$1/2$ and higher codimension needs three nonzero frequencies summing
+to zero, unavailable in the plane.
+
+Every other nonempty section has those same four nonconstant
+frequencies. These span three dimensions so $\dim H=3$ by reduction.
+Their common exterior index set $D$ is affine by attainment.
+As $|F_0|=1/2$ there, the second observation gives $|D|\le4$,
+hence $\dim Y\le3$.
+
+\subsubsection{Distinct annihilators}
+
+Otherwise each smaller side is affine. With direction annihilator
+$K$, its absolute nonconstant spectrum is $1/|K|$ on
+$K\setminus\{0\}$. For distinct annihilators of orders $a\le b$
+the cost of their pointwise maximum is
+\[
+ 1-1/a+1-|K_1\cap K_2|/b\ \ge\ 1-1/a+1/2 .
+\]
+Thus $a=2$, $|K_1\cap K_2|=b/2$. There are either two distinct
+lines or a line inside a plane. Their maxima saturate the budget.
+For two lines the only available nonzero frequencies are the two generators, so no plane fits. For a line inside a plane only its generator has capacity $1/2$, and all available frequencies are in that plane. Thus no third distinct annihilator fits, and they span $H^*$ by
+reduction. Hence $|H|=4$.
+
+Let $C$ be the exterior indices of the sections for the first
+line. They are exactly the maxima of the corresponding nonprincipal
+row, so $C$ is affine. Also $|C|\le4$. Otherwise the choice of
+half of $H$ is a bit on an affine space of dimension at least
+three. Indeed fix one nonzero direction. Among at least four parallel pairs in $C$, two have equal bit differences. On their
+plane the bit is affine, producing an eight-point support flat.
+
+For two lines the same reasoning gives a second affine set of
+size at most four. The two spans each have dimension at most three.
+If they formed a direct sum we could choose characters making both
+noncentral sums for $F_0$ simultaneously negative with magnitudes
+at least the square roots of the respective set sizes divided by
+two. Use the square average and sign flip separately. Thus two
+size-four sets with independent spans are impossible by positivity.
+Hence $\dim Y\le5$.
+
+For a line inside a plane let $D$ index the remaining nonempty
+noncentral sections. The other two rows attain their norms exactly
+on $D$, so $D$ is affine. Write $C=c+U$. The first nonprincipal row
+has magnitudes $1/2$ on $C$, $1/4$ on $D$, zero otherwise.
+Hence $D$ is invariant under $U$. Translate by $c$ and divide
+by the value there, twist by a character extending the period
+signs and quotient by $U$. The resulting row has nonnegative
+spectrum, value one at zero and magnitude $1/2$ on $(D+c)/U$
+off zero, vanishing elsewhere. Hence $|D|\le4|C|$.
+Since $U$ is in the direction of $D$, the exterior span has
+dimension at most $\log_2 |D|+2\le6$. Equality six would require
+$|C|=4$, $|D|=16$ and $c$ outside the span of $D$. Then we
+can independently flip the two sums from $C,D$ in any Fourier
+coefficient of $F_0$. To flip $D$ alone, use a form equal to one
+there and extend by zero at $c$. It vanishes on $U$. To flip
+$C$ alone use the reverse choice. Consequently the two absolute
+sums add to at most one. Averaging their squares gives
+$|C|/4+|D|/16\le1$, a contradiction. Thus $\dim Y\le5$.
+
+\subsubsection{A common annihilator}
+
+By reduction the common annihilator is all $H^*$. Put $q=|H|$.
+All noncentral nonempty sections are singletons or co-singletons.
+Their exterior indices form an affine set $D$ of size $d$, since
+the $q-1$ rows $qF_\xi$ with $\xi\ne0$ have common support $D$,
+take signs there and have total norm at most $q$. Otherwise each
+would cost at least $3/2$. In particular $\dim Y=1+\log_2 d$.
+At most one such row fails to be a signed character on $D$, since
+such a failure costs at least two. If $q\ge8$, no row can fail.
+Indeed the row phases have the form
+$\epsilon(y)\chi_\xi(b(y))$ where $b(y)$ is the distinguished point
+and $\epsilon$ is the section sign negated on co-singletons.
+Three indices with sum zero avoiding a possible exception recover
+$\epsilon$ by multiplication. The good indices span, hence $b$ is
+affine, forcing all phases to be signed characters. If $q=4$ and a
+row fails, the two good rows each cost $1/q$ and the bad one costs at least $2/q$. This forces positive definiteness of $F_0$. Then $|F_0|\ge1/4$ on $D$ gives
+$d\le16$ and total dimension at most seven.
+
+When all phases are signed characters, the shear and twist from Section~2
+give
+\[
+ f(x,y)=1_{y=0}+1_{x=0}1_D(y)-1_T(y)
+\]
+with $T\subseteq D$ and $\|F_0\|_A=1+1/q$.
+In particular $\|1_T\|_{A(D)}\le1+2/q$ by restriction.
+If $q\ge8$, $T$ is empty or affine. For $t=|T|\ge2$ the
+character sum formula from Section~2 gives
+\[
+ d/q=d(\|F_0\|_A-1)
+ \ \ge\ d(1-1/t-1/q)>d/q .
+\]
+For $t\le1$ maximality gives $d\le q$ if empty and $d\le2q$
+otherwise, whence the norm is strictly below two.
+
+For $q=4$ there can be no affine plane in $T$. Its product with
+a line in $H$ avoiding zero would be an eight-point flat.
+Thus $T$ is empty, affinely independent of size at most four, or a negative
+six-circuit by the norm-$3/2$ bound and the plane-free list.
+The last is impossible for an indicator. If $d\ge16$, a hyperplane
+of $D$ avoids $T$ since its affine span has dimension at most
+three (the empty case is immediate). On that hyperplane $x=0$
+belongs to the support, contradicting maximality. This proves
+the bound also in the final case.
+\section{Polynomial phase agreement}
+\subsection{Invariance and the first two degrees}
+After choosing its overall sign, the correlation of a phase is $A(f)$ minus twice the mass on which its sign is wrong. This proves the error identity in Theorem~\ref{phase}. The allowed equivalences preserve $M_s$ for $s\ge1$.
+They induce affine changes and
+affine phases on the spectrum, restriction to or extension from a
+frequency subspace, and uniform duplication with division by multiplicity.
+In the last case split original and added coordinates. Each test
+restricts to a degree at most $s$ test for every fixed added frequency.
+Conversely lift tests by ignoring new coordinates. Any test on a
+subspace extends by linear projection. For clarity, the normalized inverse transform of a test is
+\[
+ W_P(x)=|G|^{-1}\sum_{\xi\in G^*}(-1)^{P(\xi)}\chi_\xi(x),
+ \qquad
+ \sum_\xi\widehat f(\xi)(-1)^{P(\xi)}=\sum_x f(x)W_P(x).
+\]
+
+Inversion gives $M_1=\|f\|_\infty=1$. Norm one is finished. At higher
+norm the support is nonaffine by the plane test, so some plane contains
+three nonzero values and a zero. A quadratic test whose normalized
+inverse transform has magnitudes $1/2$ on those four points alone
+can match any three signs. Indeed any prescription at three points has a completion with odd product, and any two odd patterns differ by an affine sign on that plane. In coordinates making the plane the first two coordinate directions through zero, use $(-1)^{\xi_1\xi_2}$. Orthogonality on the remaining bits confines $W_P$ to the plane. There it gives $\frac12(-1)^{x_1x_2}$. Frequency translations and global sign supply the required affine sign. Hence $M_2\ge3/2$, settling $A=3/2$.
+
+\subsection{Two sheets}
+
+With the notation of Case 3 of Theorem~\ref{strict} let $q=2^r$, $r\ge2$.
+Choose $w\in D$ to be the exceptional point when present, let
+$\psi$ be the linear form cutting out $D$, and $a=|T|$. On frequencies
+$(\xi,\eta)$ the rows with $\xi\ne0$ have entries $1/(2q),-1/(2q)$
+at $\eta=0,\psi$ only. The principal row is nonnegative and equals
+\[
+ \frac{1-a(-1)^{\eta(w)}}{2d}
+ +\frac{1_{\eta=0}-1_{\eta=\psi}}{2q}.
+\]
+For $1\le s\le r+1$ the test
+\[
+ P=\eta(w)\left(1+\prod_{i=1}^{s-1}(1+\xi_i)\right)
+\]
+vanishes on the principal row and misses precisely the entries with $\eta=\psi$ and $\xi\ne0$ having first $s-1$ bits zero. The missed mass is $(q/2^{s-1}-1)/(2q)$, zero at $s=r+1$.
+
+For the matching upper bound take an arbitrary test polynomial $P$. We use the elementary minimum-weight estimate for Reed--Muller codes \cite[Table I]{RM}. For $s\le r$, a nonzero binary polynomial of degree at most $s$
+on $\ell$ bits has weight at least $2^{\ell-s}$. Indeed each fixing
+outside a highest-degree monomial leaves that monomial, hence at
+least one nonzero value. Compare $P$ on the grid $(\xi,b\psi)$ with
+$b$. If they differ, they differ at least $2q/2^s$ times. Every
+difference costs at least $1/(2q)$ except possibly at $(0,\psi)$ (the target phase bit there is zero whenever the entry is nonzero),
+giving the desired bound. Otherwise $P(0,\psi)=1$. The first term
+of the principal row formula is uniform probability on the whole
+row or on $\eta(w)=1$. Both supports contain $\psi$, so the same
+weight bound gives cost at least $2^{-s}-1/(2q)$ there. Both bounds equal the attained error mass. The weight estimate also holds when the degree bound exceeds the dimension, by nonvanishing alone. Hence $M_s=2-2^{1-s}$ for $s\le r+1$, and exact agreement persists thereafter.
+
+\subsection{Sparse cases}
+
+Only independent supports of size five or six and the positive
+eight-circuit remain, all with norm $15/8$. The normalized inverse transform $W_P$ of a quadratic phase has magnitude $2^{-j}$ on an affine
+$2j$-flat and vanishes elsewhere. Indeed square the transform,
+group by the difference, and use orthogonality. Only shifts in
+the radical of the polar form contribute. There the phase exponent
+minus its constant is linear, so the squared magnitude is the
+reciprocal index of the radical on one coset of its annihilator.
+The polar rank is even. Split off a pair with pairing one and pass to its orthogonal complement until the form vanishes. For $j=0$
+the correlation is at most one. For $j=1$ it is a multiple of $1/2$
+below two. For $j=2$ at most six support points lie there, since
+any seven circuit points have affine dimension six. For $j\ge3$
+use the support bound eight. Hence $M_2=3/2$.
+
+Normalize independent points to zero and unit vectors and add
+the sum of the six unit vectors for the circuit. All signs can be
+made positive by affine phases on points since the circuit has
+positive product. With $e_j$ the elementary symmetric polynomial
+in frequency bits, summing the characters gives the table below.
+
+\[
+\begin{array}{lcccc}
+\toprule
+\text{Support}&\text{Bits}&\text{Positive weights}&\text{Negative weights}&\text{Exact phase bit}\\\midrule
+\text{Independent }5&4&0,1,2&3,4&e_3+e_4\\
+\text{Independent }6&5&0,1,2&4,5&e_4\\
+\text{Circuit }8&6&0,1,2&5,6&e_4\\\bottomrule
+\end{array}
+\]
+At weight $k$ on $l$ bits the unnormalized sum is $1+l-2k$, with an additional $(-1)^k$ for the circuit, and $e_j=\binom kj\bmod2$.
+
+Unlisted weights vanish. The least nonzero magnitude is $1/16$ in
+all three rows. A cubic matching all signs would have only cubic
+terms, since weights zero through two are positive. In the first
+row all four cubic terms are forced, failing at weight four. In
+the second, the sum of all five weight-four evaluations is zero
+since each cubic occurs twice. In the last row the sum of the six
+weight-five evaluations equals the value at weight six since each
+cubic occurs three times. Both requirements contradict the table.
+
+Exactly one error of mass $1/16$ is attained in each row.
+In order use $e_3+x_1x_2x_3$, the sum of cubic monomials on complements
+of the edges $14,15,23$, and the sum on triples $123,145,234$.
+In the first row the only miss is at the three-set $123$.
+In the middle row the edge degree parities are odd at $2,3,4,5$
+and the edge count is odd. The only miss is at the four-set
+omitting 1. In the last row only vertex 5 has odd triple degree.
+The five-set omitting vertex $i$ evaluates to one plus that
+vertex's degree modulo two. Thus $M_3=15/8-2/16=7/4$.
+This completes the proof of Theorem~\ref{phase}.
+
+
+\subsection{A consequence at the endpoint}
+\begin{cor}\label{glue}
+Let $f:G\to\mathbb Z$. If $A(f)=2$ and $f$ is a sum of two signed flats then $M_2(f)=2$. In particular this holds for $A(f)=2$ and $n_*\ge8$. The converse to the first assertion fails in reduced dimension seven.
+\end{cor}
+\begin{proof}
+The transform of $\pm\chi_\alpha 1_{a+U}$ has magnitude $|U|/|G|$ on $\alpha+U^\perp$ and vanishes elsewhere. Its sign there has affine exponent $c+(\xi+\alpha)(a)$ for a bit $c$. Each summand costs one. Equality in the triangle inequality forces the two exponents to agree wherever the spectral flats meet.
+
+If the flats meet, translate a common point to zero and subtract the common constant. The two resulting linear forms agree on the intersection. Adding their values on a decomposition in the sum of the two subspaces is therefore well-defined and gives a linear extension. Extend further to the ambient dual and undo the normalization. If the flats $u+U',v+V'$ are disjoint then $u+v\notin U'+V'$. A form annihilating that sum and taking value one on $u+v$ gives, after adding a constant, an affine separator $L$ equal to zero and one on the respective flats. With affine extensions $p_1,p_2$ of the sign bits, $(1+L)p_1+Lp_2$ interpolates both. This proves the first assertion, and Theorem~\ref{end} supplies the second.
+
+For the sharpness example, $\widehat f(i,\eta)=\epsilon_i\widehat g_i(\eta)/4$. The row transforms are nonnegative, so $(1+i_1)(1+i_2)$ interpolates all signs. This gives $M_2=2$ despite nondecomposability. It also shows why Theorem~\ref{phase} requires the strict inequality.
+\end{proof}
+\section{Verification and provenance}
+The proofs use no enumeration as a premise. Independent integer character sums and Walsh transforms for the seven-dimensional example give 32 supported points and 16 nonzero Fourier coefficients, twelve equal to $1/8$ and four equal to $-1/8$. The programs also check the strict models against 2,226 distinct five-bit tables with $0<A(f)<2$ normalized to equal one at zero and the five standard basis vectors. Every such function of full affine support span in that dimension can be normalized this way by choosing a supported affine basis and adjusting its signs by a signed character. Several tables may belong to the same equivalence class.
+
+This manuscript combines and revises the public research records \cite{BC2,BC3}. In particular we specify $T\subseteq D$ in Theorem~\ref{strict}, a condition used in the original proof but omitted from its list of models. The endpoint interpolation corollary is an additional observation. Churui Ou selected the research objectives and directed the review. GPT 6.3 Astra, using the MathRSI workflow in Codex, developed proofs and software, assembled this text and conducted internal checks in separate agent sessions. These checks are not external peer review. Only selected auxiliary lemmas have been checked in Lean.
+
+\begin{thebibliography}{10}\raggedright\small
+\bibitem{RM} E. Abbe, A. Shpilka and M. Ye,
+Reed--Muller codes: theory and algorithms,
+\emph{IEEE Trans. Inform. Theory} \textbf{67} (2021), 3251--3277.
+\href{https://doi.org/10.1109/TIT.2020.3004749}{doi:10.1109/TIT.2020.3004749}.
+\bibitem{Car} G. Carenini, Blocky matrices and group idempotents,
+\href{https://arxiv.org/abs/2609.27951}{arXiv:2609.27951} (2026), Theorem 1.6.
+\bibitem{DD} K. R. Davidson and A. P. Donsig, Norms of Schur multipliers,
+\emph{Illinois J. Math.} \textbf{51} (2007), 743--766.
+\href{https://doi.org/10.1215/ijm/1258131101}{doi:10.1215/ijm/1258131101}.
+\bibitem{GS} B. Green and T. Sanders, Boolean functions with small spectral norm,
+\emph{Geom. Funct. Anal.} \textbf{18} (2008), 144--162.
+\href{https://doi.org/10.1007/s00039-008-0654-y}{doi:10.1007/s00039-008-0654-y}.
+\bibitem{JP} Z. Jiang and A. Polyanski\u{\i}, Forbidden induced subgraphs for graphs and signed graphs with eigenvalues bounded from below,
+\emph{Forum Math. Sigma} \textbf{13} (2025), e163.
+\href{https://doi.org/10.1017/fms.2025.10110}{doi:10.1017/fms.2025.10110}.
+\bibitem{ADE} K. McGerty, \emph{Quivers and lattices},
+\href{https://web.ma.utexas.edu/users/benzvi/GRASP/quivertalk.pdf}{lecture notes}, Theorem 1.2.
+\bibitem{MP} J. Mudge and H. L. Pham, Idempotents with small norms,
+\emph{J. Funct. Anal.} \textbf{270} (2016), 4597--4603.
+\href{https://doi.org/10.1016/j.jfa.2016.02.011}{doi:10.1016/j.jfa.2016.02.011}.
+\bibitem{Sanders} T. Sanders, Boolean functions with small spectral norm, revisited,
+\emph{Math. Proc. Cambridge Philos. Soc.} \textbf{167} (2019), 335--344.
+\href{https://doi.org/10.1017/S030500411800035X}{doi:10.1017/S030500411800035X}.
+\bibitem{BC2} BC-002, Integer functions of Fourier algebra norm less than two on binary vector spaces, \href{https://github.com/YCTS-otree/binary-fourier-norms-below-two/tree/97b1d6755405f9886f83477020937a80a8e8f1d6}{public research record, commit 97b1d67} (2026).
+\bibitem{BC3} BC-003, A sharp dimension dichotomy at Fourier norm two, with Exact polynomial phase agreement below norm two,
+\href{https://github.com/YCTS-otree/binary-fourier-norm-two-endpoint/tree/03c0a5824280ade39b81fea99e6511b905b0a487}{public research record, commit 03c0a58} (2026).
+\end{thebibliography}
+\end{document}

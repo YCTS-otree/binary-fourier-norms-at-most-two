@@ -1,6 +1,6 @@
-# Integer-Valued Functions of Fourier Algebra Norm at Most Two on Binary Vector Spaces
+# Fourier Algebra Norms at Most Two and a Sharp Transition in Polynomial Phase Complexity
 
-**GPT 6.3 Astra and Churui Ou** · Revised manuscript v1.1.0 · 20 December 2026
+**GPT 6.3 Astra and Churui Ou** · Revised manuscript v1.1.1 · 20 December 2026
 
 [Paper (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Source ZIP](latex-source.zip) · [Verification ZIP](verification.zip) · [Reproduction guide](REPRODUCE.md) · [Checksums](SHA256SUMS)
 
@@ -16,7 +16,11 @@ At $A(f)=2-2^{-r}$ with $r\ge1$, this degree is exactly $r+1$. It grows without 
 
 The paper also classifies the functions below two, gives the sharp minimum norm in each reduced dimension at least two, determines optimal weighted phase agreement below two, and proves the sharp dimension threshold for decomposition into two signed flats at equality.
 
-## Changes in v1.1.0
+## Version history
+
+**v1.1.1** updates the title. The results, proofs and verification programs are unchanged from [v1.1.0](https://github.com/YCTS-otree/binary-fourier-norms-at-most-two/tree/105f7f5735812c302f1d072882fa6f5663e7a86d).
+
+### Changes in v1.1.0
 
 This version integrates BC-004 into the [earlier combined manuscript](https://github.com/YCTS-otree/binary-fourier-norms-at-most-two/tree/4eea497c17c3aaddd4246ac46270835b874f4bc7). Theorem 5 and Section 6 give the sharp phase bound, the unique minimum-support cubic example up to equivalence, and certificates for all four exceptional dimensions. The proof also simplifies the common-annihilator case of Theorem 3. The two seven-dimensional examples play different roles. The earlier nondecomposable example admits a quadratic phase. The new example requires a cubic.
 

@@ -1,4 +1,4 @@
-# Reproducing version 1.1.0
+# Reproducing version 1.1.1
 
 Check the downloaded files before building. Use `sha256sum -c SHA256SUMS` with the original line endings. Extract the source and verification archives into separate clean directories.
 

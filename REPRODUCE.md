@@ -1,38 +1,37 @@
-# Reproducing the paper and checks
+# Reproducing version 1.1.0
 
-## Download and verify
-
-Download the repository as a ZIP or clone it. Run `sha256sum -c SHA256SUMS` at the repository root before building anything. A Git checkout must preserve the stored line endings for this step.
+Check the downloaded files before building. Use `sha256sum -c SHA256SUMS` with the original line endings. Extract the source and verification archives into separate clean directories.
 
 ## Manuscript
 
-Extract `latex-source.zip` into a fresh directory. Its single file is identical to the standalone `paper.tex` and includes the bibliography. Compile with `tectonic --only-cached paper.tex` using a populated Tectonic cache, or run `pdflatex -halt-on-error paper.tex` twice with a complete TeX Live installation. The supplied PDF was built with Tectonic 0.17.0+20260731. Timestamps and PDF identifiers can vary between builds.
+The only source file in latex-source.zip is identical to paper.tex. It includes the bibliography. Run `tectonic --only-cached paper.tex` with a populated cache, or `tectonic paper.tex` to fetch standard resources on first use. The supplied PDF uses Tectonic 0.17.0+20260731. Timestamps and PDF identifiers may differ across builds.
 
-## Finite checks
+## Exact programs
 
-Extract `verification.zip` into a separate directory. From the extraction root run
+From the verification extraction root run the following with Python 3.10 or newer, without optimization.
 
-```sh
+~~~sh
 sha256sum -c VERIFICATION_SHA256SUMS
 python -B -S verification/replay.py
-```
+~~~
 
-Use Python 3.10 or later with assertions enabled. The programs use the standard library and run offline. The replay checks both original manifests and all nine listed payloads, then runs four original programs and a separate implementation. Each should print `exit 0` in the replay. Outputs go to `verification/logs/`.
+The replay uses the Python standard library and writes eight logs to verification/logs. Each command should exit with status zero. It verifies the original two manifests and nine historical payloads, then runs the original four programs, the independent checker and three endpoint programs. The last three are in verification/r47.
 
-The checks include the 2,226 normalized five-bit tables of norm below two and the seven-dimensional example with support size 32 and 16 nonzero Fourier coefficients. See [the correction to BC-002](ERRATUM.md) when interpreting the historical four-bit checker. The finite checks supplement the written proofs.
+* cubic.py checks the four-bit example, three-bit ternary tables, small four-bit indicators and arithmetic in the proof.
+* dimensions.py constructs the examples in Theorem 5 and uses a fast transform and binary elimination. Its output must match dimensions.txt.
+* direct.py reads the stored data and uses direct character sums. It checks degree-three sign matching, each parity obstruction to a quadratic and both affine spans, independently of the transform and elimination code.
 
-## Optional Lean checks
+In dimensions 4, 5, 6 and 7 the sums of absolute raw coefficients are 32, 64, 128 and 256. The examples are separate from the earlier seven-dimensional example in Theorem 3. The five-bit counts for the strict range sum to 2,226 normalized tables. See ERRATUM.md for the interpretation of the historical four-bit output.
 
-Use Lean 4.33.1 and a prebuilt Mathlib checkout at commit `0df444a360eaa60ab8c11dca51a86af692955474`. In the checkout root, replace VERIFY with the absolute path of the extracted `verification` directory and run
+## Lean scope
 
-```sh
+Run Lean 4.33.1. For the first three commands, use a prebuilt Mathlib checkout at commit `0df444a360eaa60ab8c11dca51a86af692955474` as working directory. Replace VERIFY with the absolute path to the extracted verification directory.
+
+~~~sh
 lake env lean VERIFY/r36/lean/Budget.lean
 lake env lean VERIFY/r36/lean/Signs.lean
 lake env lean VERIFY/r38/lean/OddPlane.lean
-```
+lean VERIFY/r47/Cubic.lean
+~~~
 
-The two Lean folders contain scope notes and the original axiom reports. These files cover selected auxiliary lemmas. The full theorems rely on written arguments.
-
-## Provenance
-
-The two original research records are preserved byte for byte under `verification/r36` and `verification/r38`. Their commit IDs and file digests are in `verification/origins.json`. The Lean folders and separate checker are supplements. The joint paper corrects the original statement as described in [ERRATUM.md](ERRATUM.md).
+The last file needs only Lean's standard library. The original axiom reports are in the two lean folders and r47/AXIOMS.txt. The new checks cover mass, signs and impossibility of a quadratic restriction at four bits. The general classification, the lattice and dimension arguments and the universal cubic bound rely on written proofs. The archive preserves the original records and their digests under r36, r38 and origins.json.

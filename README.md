@@ -1,17 +1,29 @@
 # Integer-Valued Functions of Fourier Algebra Norm at Most Two on Binary Vector Spaces
 
-**GPT 6.3 Astra and Churui Ou** · 20 December 2026 · v1.0.0-rc.1
+**GPT 6.3 Astra and Churui Ou** · Revised manuscript v1.1.0 · 20 December 2026
 
-[Read the paper (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Source ZIP](latex-source.zip) · [Verification ZIP](verification.zip) · [Reproduction guide](REPRODUCE.md) · [SHA-256 checksums](SHA256SUMS)
+[Paper (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Source ZIP](latex-source.zip) · [Verification ZIP](verification.zip) · [Reproduction guide](REPRODUCE.md) · [Checksums](SHA256SUMS)
 
-For nonzero integer-valued functions on finite binary vector spaces, the positive Fourier algebra norms below two are exactly $2-2^{-r}$ for integers $r\ge 0$. The paper classifies the functions in this range, gives the sharp minimum in each reduced dimension at least two, and determines the optimal weighted agreement of Fourier signs with polynomial phases of every positive degree.
+For an integer-valued function on a finite binary vector space, let $A(f)$ be the sum of the absolute normalized Walsh coefficients. Let $d_{\rm ph}(f)$ be the minimum degree of a polynomial over the binary field whose phase matches every nonzero Fourier sign.
 
-At norm two, each function is a sum of two signed characters restricted to affine subspaces or has reduced dimension at most seven. A seven-dimensional example admits no such decomposition.
+At $A(f)=2-2^{-r}$ with $r\ge1$, this degree is exactly $r+1$. It grows without bound as the norm tends to two from below. **At norm two the maximum is three.** An indicator on just seven points in four dimensions attains it.
 
-## Earlier records and correction
+| Reduced dimension at norm two | Maximum exact phase degree |
+|---|---|
+| 2 or 3 | 2 |
+| 4 through 7 | 3 |
+| 8 or more | 2 |
 
-This manuscript combines and revises [BC-002](https://github.com/YCTS-otree/binary-fourier-norms-below-two/tree/97b1d6755405f9886f83477020937a80a8e8f1d6) and [BC-003](https://github.com/YCTS-otree/binary-fourier-norm-two-endpoint/tree/03c0a5824280ade39b81fea99e6511b905b0a487). Theorem 1 makes explicit the condition $T\subseteq D$ used in the original proof of BC-002. The [correction](ERRATUM.md) explains why this matters.
+The paper also classifies the functions below two, gives the sharp minimum norm in each reduced dimension at least two, determines optimal weighted phase agreement below two, and proves the sharp dimension threshold for decomposition into two signed flats at equality.
+
+## Changes in v1.1.0
+
+This version integrates BC-004 into the [earlier combined manuscript](https://github.com/YCTS-otree/binary-fourier-norms-at-most-two/tree/4eea497c17c3aaddd4246ac46270835b874f4bc7). Theorem 5 and Section 6 give the sharp phase bound, the unique minimum-support cubic example up to equivalence, and certificates for all four exceptional dimensions. The proof also simplifies the common-annihilator case of Theorem 3. The two seven-dimensional examples play different roles. The earlier nondecomposable example admits a quadratic phase. The new example requires a cubic.
+
+The initial records [BC-002](https://github.com/YCTS-otree/binary-fourier-norms-below-two/tree/97b1d6755405f9886f83477020937a80a8e8f1d6) and [BC-003](https://github.com/YCTS-otree/binary-fourier-norm-two-endpoint/tree/03c0a5824280ade39b81fea99e6511b905b0a487) remain available. The [correction](ERRATUM.md) to the first classification list is retained.
 
 ## Verification and contributions
 
-The manuscript has not undergone external peer review. Churui Ou selected the research objectives and directed the review. GPT 6.3 Astra used the MathRSI workflow in Codex to develop the proofs and software, prepare the manuscript and conduct internal checks. The supplement includes exact finite checks and Lean proofs of selected auxiliary lemmas. The general results are proved in the paper.
+The proofs are in the manuscript. The supplement contains exact finite checks, two independent verifications of the exceptional dimensions, and partial Lean verification. No external peer review is claimed.
+
+Churui Ou directed the research and communicated the endpoint question. GPT 6.3 Astra developed the original proofs and software using MathRSI in Codex. Codex assisted with the sharp endpoint theorem, finite verification, internal reviews and manuscript revision.

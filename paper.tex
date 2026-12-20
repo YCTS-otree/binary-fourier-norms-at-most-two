@@ -9,11 +9,19 @@
 \raggedbottom
 \title{\bfseries\Large Integer-Valued Functions of Fourier Algebra Norm\\ at Most Two on Binary Vector Spaces}
 \author{GPT 6.3 Astra \and Churui Ou}
-\date{}
+\date{\small Revised version 1.1.0 \quad 20 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-For nonzero integer-valued functions on finite binary vector spaces, we show that the Fourier algebra norms below two are precisely $2-2^{-r}$, $r=0,1,\ldots$. We classify the functions, give the sharp minimum in each reduced dimension at least two, and determine the best weighted agreement of their Fourier signs with polynomial phases of each positive degree. At norm two each function either is a sum of two characters restricted to affine subspaces, each with an optional overall sign, or has dimension at most seven after restriction to the affine span of its support and removal of signed periods. A seven-dimensional example shows sharpness.
+Let $A(f)$ be the sum of the absolute values of the normalized Fourier
+coefficients of an integer-valued function on a finite binary vector
+space. We determine how the least degree of a binary polynomial matching
+the Fourier signs depends on this norm. At $A(f)=2-2^{-r}$, $r\ge1$,
+the minimum is exactly $r+1$. At $A(f)=2$ it drops to at most three.
+This bound is sharp, already for an indicator of seven points in four
+dimensions. We classify the functions of positive norm below two,
+determine the least norm in each reduced dimension at least two and
+compute optimal weighted phase agreement below two. At norm two, every function of reduced dimension at least eight is a sum of two signed characters restricted to affine subspaces and admits a quadratic phase. In reduced dimension seven both conclusions can fail.
 \end{abstract}
 
 \section{Introduction and statements}
@@ -24,7 +32,16 @@ On $G=\F^n$ write $G^*$ for its linear dual and set
  A(f)=\|f\|_A=\sum_{\xi\in G^*}|\widehat f(\xi)|.
 \]
 The expectation is uniform. On an affine space we choose an origin and use its direction space. Changing that origin only changes Fourier signs by a character.
-A punctured space of order $N\ge2$ has indicator norm $2-2/N$. The coefficient at zero is $1-1/N$ and the other magnitudes are $1/N$. The same numbers occur in the classical off-diagonal Schur multiplier computation attributed to Bhatia, Choi and Davis in \cite[Example 4.6]{DD}. Do these examples exhaust the possible \emph{values} below two, even with integer signs and arbitrary dimension?
+
+We ask for the least degree $d_{\rm ph}(f)$ of a polynomial over $\F$
+encoding the Fourier signs, so that $(-1)^{P(\xi)}$ agrees with the sign
+wherever $\widehat f(\xi)\ne0$. We assign degree zero to constant phases.
+A punctured space of order $N\ge2$ has indicator norm $2-2/N$. The coefficient at zero is $1-1/N$ and the other magnitudes are $1/N$. The same numbers occur in the classical off-diagonal Schur multiplier computation attributed to Bhatia, Choi and Davis in \cite[Example 4.6]{DD}. The sign bit of this example equals one except at zero, so its unique
+multilinear polynomial has degree $\log_2 N$. Thus sign complexity
+can diverge as the norm approaches two from below. We show that this
+behaviour is forced by the norm below two and impossible at two.
+
+Do these examples exhaust the possible \emph{values} below two, even with integer signs and arbitrary dimension?
 
 Green and Sanders \cite[Proposition 1.2]{GS} record the elementary gap below $3/2$ for indicators on binary groups. Small-norm idempotent results of Saeki and Mudge--Pham concern indicators under Fourier duality \cite{MP}. Quantitative coset decompositions \cite{GS,Sanders} give broader structural information. The integer-valued bound in \cite[Theorem 1.6]{Car} also controls the number of signed cosets in a decomposition. At norm two such bounds do not give a two-term result with a sharp dimension alternative. Here the sharp thresholds, signs and reduced dimension matter. For example, a six-point affine circuit with negative sign product has norm $3/2$, but its unsigned indicator has norm $9/4$. Taking absolute values can leave the range in question.
 
@@ -83,6 +100,28 @@ For a nonzero integer function with $A(f)<2$,
 At $A(f)=2-2^{-r}$ with $r\ge1$ the least degree interpolating all nonzero Fourier signs is $r+1$. At norm one an affine phase suffices and a constant suffices exactly when the nonzero coefficients have a common sign. The minimum absolute spectral mass in error is $(A(f)-M_s(f))/2$.
 \end{thm}
 
+\begin{thm}[Sharp phase bound at two]\label{cubic}
+Let $A(f)=2$ for $f:G\to\mathbb Z$. Then $M_3(f)=2$. Over all
+such functions of fixed reduced dimension $m\ge2$,
+\[
+ \max\{d_{\rm ph}(f) : A(f)=2,\ n_*(f)=m\}=
+ \begin{cases}
+  3 & 4\le m\le7,\\
+  2 & m=2,3\text{ or }m\ge8 .
+ \end{cases}
+\]
+Degree three requires at least seven points in the support of $f$.
+Up to equivalence there is a unique seven-point extremizer.
+\end{thm}
+
+Theorems~\ref{phase} and~\ref{cubic} give
+\[
+ \sup_{0<A(f)<2}d_{\rm ph}(f)=\infty,\qquad
+ \max_{A(f)=2}d_{\rm ph}(f)=3 .
+\]
+The endpoint assertion concerns exact matching. We do not assert that
+$M_2$ is determined by the norm at equality.
+
 \begin{center}\small
 \begin{tabular}{ll}
 \toprule
@@ -91,11 +130,12 @@ Theorem~\ref{strict} & Plane gap, parallel sections, minimal circuits\\
 Corollary~\ref{dim} & Theorem~\ref{strict} and removal of periods\\
 Theorem~\ref{end} & Theorem~\ref{strict}, equality in inversion, integral lattices\\
 Theorem~\ref{phase} & Theorem~\ref{strict}, binary polynomial weights and quadratic rank\\
+Theorem~\ref{cubic} & Partial transforms, affine interpolation and parity tests\\
 Corollary~\ref{glue} & Theorem~\ref{end} and affine interpolation\\
 \bottomrule
 \end{tabular}
 \end{center}
-All proofs are given below. The computations in the accompanying files are checks only.
+All proofs are given below. The finite certificates in the proof of Theorem~\ref{cubic} are given explicitly. The accompanying programs replay them.
 
 \section{The strict interval}\subsection{A gap on planes}
 
@@ -344,7 +384,7 @@ Choose a maximum-cardinality support flat, normalize it to a space
 $H$ with all values one and split $G=H\oplus Y$. All parallel
 sections have constant sign on their supports, since two opposite
 signs would give an odd plane with two points of $H$. Other nonempty
-sections are proper. The plane-free proof in the proof of Theorem~\ref{strict} still works at
+sections are proper. The plane-free argument for Theorem~\ref{strict} still works at
 two. Its obstructions exceed two strictly and all surviving cases
 have smaller norm. Thus $|H|\ge4$.
 
@@ -467,25 +507,30 @@ give
  f(x,y)=1_{y=0}+1_{x=0}1_D(y)-1_T(y)
 \]
 with $T\subseteq D$ and $\|F_0\|_A=1+1/q$.
-In particular $\|1_T\|_{A(D)}\le1+2/q$ by restriction.
-If $q\ge8$, $T$ is empty or affine. For $t=|T|\ge2$ the
-character sum formula from Section~2 gives
-\[
- d/q=d(\|F_0\|_A-1)
- \ \ge\ d(1-1/t-1/q)>d/q .
-\]
-For $t\le1$ maximality gives $d\le q$ if empty and $d\le2q$
-otherwise, whence the norm is strictly below two.
+In fact $|T|\le2$. For three distinct members of $T$ their sum lies in
+$D$. If it lies in $T$, the resulting plane times an affine hyperplane
+of $H$ avoiding zero is a full flat of size $2q$. Otherwise give the
+three members the $H$-coordinates $x,x',x+x'$ for independent $x,x'$,
+and give the fourth point coordinate zero. This makes a full plane
+with three negative signs and one positive sign, contrary to our case.
 
-For $q=4$ there can be no affine plane in $T$. Its product with
-a line in $H$ avoiding zero would be an eight-point flat.
-Thus $T$ is empty, affinely independent of size at most four, or a negative
-six-circuit by the norm-$3/2$ bound and the plane-free list.
-The last is impossible for an indicator. If $d\ge16$, a hyperplane
-of $D$ avoids $T$ since its affine span has dimension at most
-three (the empty case is immediate). On that hyperplane $x=0$
-belongs to the support, contradicting maximality. This proves
-the bound also in the final case.
+Write $D=w+U$. For $u\in U^*$ the principal row satisfies
+\begin{equation}\label{principal}
+ 2d\,\widehat F_0(u,\beta)=1+(-1)^\beta R_u,\qquad
+ R_u=(d/q)1_{u=0}-\sum_{z\in T-w}(-1)^{u(z)},
+\end{equation}
+where $\beta$ is the frequency bit on $w$. Thus
+$\sum_u(|R_u|-1)_+=d/q$. As in the strict case, maximality gives
+$d\le q$ for $T$ empty and $d\le2q$ for a singleton, both impossible
+since then $|R_u|\le1$. For $|T|=2$ choose $w\in T$ and write
+$T-w=\{0,v\}$. We obtain
+\[
+ (|d/q-2|-1)_+ + d/2-1=d/q .
+\]
+For $d\ge8$ the second term alone is too large. Substitution of
+$d=2,4$ forces $q=4$ in either case. In particular the dimension
+is at most five in this last branch, completing Theorem~\ref{end}.
+
 \section{Polynomial phase agreement}
 \subsection{Invariance and the first two degrees}
 After choosing its overall sign, the correlation of a phase is $A(f)$ minus twice the mass on which its sign is wrong. This proves the error identity in Theorem~\ref{phase}. The allowed equivalences preserve $M_s$ for $s\ge1$.
@@ -589,7 +634,8 @@ vertex's degree modulo two. Thus $M_3=15/8-2/16=7/4$.
 This completes the proof of Theorem~\ref{phase}.
 
 
-\subsection{A consequence at the endpoint}
+\section{Exact phase degree at norm two}\label{endpointphase}
+\subsection{Two signed flats}
 \begin{cor}\label{glue}
 Let $f:G\to\mathbb Z$. If $A(f)=2$ and $f$ is a sum of two signed flats then $M_2(f)=2$. In particular this holds for $A(f)=2$ and $n_*\ge8$. The converse to the first assertion fails in reduced dimension seven.
 \end{cor}
@@ -598,12 +644,196 @@ The transform of $\pm\chi_\alpha 1_{a+U}$ has magnitude $|U|/|G|$ on $\alpha+U^\
 
 If the flats meet, translate a common point to zero and subtract the common constant. The two resulting linear forms agree on the intersection. Adding their values on a decomposition in the sum of the two subspaces is therefore well-defined and gives a linear extension. Extend further to the ambient dual and undo the normalization. If the flats $u+U',v+V'$ are disjoint then $u+v\notin U'+V'$. A form annihilating that sum and taking value one on $u+v$ gives, after adding a constant, an affine separator $L$ equal to zero and one on the respective flats. With affine extensions $p_1,p_2$ of the sign bits, $(1+L)p_1+Lp_2$ interpolates both. This proves the first assertion, and Theorem~\ref{end} supplies the second.
 
-For the sharpness example, $\widehat f(i,\eta)=\epsilon_i\widehat g_i(\eta)/4$. The row transforms are nonnegative, so $(1+i_1)(1+i_2)$ interpolates all signs. This gives $M_2=2$ despite nondecomposability. It also shows why Theorem~\ref{phase} requires the strict inequality.
+For the seven-dimensional example in the proof of Theorem~\ref{end}, $\widehat f(i,\eta)=\epsilon_i\widehat g_i(\eta)/4$. The row transforms are nonnegative, so $(1+i_1)(1+i_2)$ interpolates all signs. This gives $M_2=2$ despite nondecomposability. It also shows why Theorem~\ref{phase} requires the strict inequality.
 \end{proof}
-\section{Verification and provenance}
-The proofs use no enumeration as a premise. Independent integer character sums and Walsh transforms for the seven-dimensional example give 32 supported points and 16 nonzero Fourier coefficients, twelve equal to $1/8$ and four equal to $-1/8$. The programs also check the strict models against 2,226 distinct five-bit tables with $0<A(f)<2$ normalized to equal one at zero and the five standard basis vectors. Every such function of full affine support span in that dimension can be normalized this way by choosing a supported affine basis and adjusting its signs by a signed character. Several tables may belong to the same equivalence class.
+\subsection{The universal cubic bound}
 
-This manuscript combines and revises the public research records \cite{BC2,BC3}. In particular we specify $T\subseteq D$ in Theorem~\ref{strict}, a condition used in the original proof but omitted from its list of models. The endpoint interpolation corollary is an additional observation. Churui Ou selected the research objectives and directed the review. GPT 6.3 Astra, using the MathRSI workflow in Codex, developed proofs and software, assembled this text and conducted internal checks in separate agent sessions. These checks are not external peer review. Only selected auxiliary lemmas have been checked in Lean.
+We prove Theorem~\ref{cubic}. Two equality cases will be useful.
+If $A(h)=|h(z)|>0$, equality in inversion gives an affine sign bit
+$c+\eta(z)$ on the Fourier support of $h$. If restriction of $h$
+to a flat preserves the norm, any matching polynomial there lifts
+with at most an affine correction. Indeed, translate the flat to
+a subspace. Each restricted coefficient is the sum over one frequency
+fiber. Equality forces all nonzero signs in each fiber to agree, so
+we can compose with the linear restriction map on frequencies.
+Undoing the translation adds a linear bit.
+
+If $|f|$ takes the value two, the first observation applies. A full
+plane with negative sign product already has norm two, and an arbitrary
+sign bit on its two-dimensional dual is quadratic. This handles the
+second case by the restriction observation. Otherwise we are in the
+ternary case without an odd plane of Theorem~\ref{end}. We may use
+the reduced model since $M_s$ is invariant for $s\ge1$. Write
+$(\xi,\eta)\in H^*\oplus Y^*$ in the row notation of that proof.
+
+\paragraph{Nonflat smaller side.}
+The four active nonprincipal frequencies form a plane $L$ avoiding
+zero. At the chosen exterior point $y_0$ each of those rows attains
+its norm, and $F_0$ attains at zero. On $L$ the sign bit is therefore
+$Q(\xi)+\eta(y_0)$ for a quadratic interpolant $Q$ of the four
+row constants, extended in affine coordinates. Multiplication by a
+linear form equal to one on $L$ makes this bit zero on the principal
+row, as required, and gives degree at most three.
+
+\paragraph{Distinct annihilators.}
+Here $H^*$ has dimension two and every active row attains its norm,
+since the pointwise maxima already exhaust the budget. On each row
+the sign bit is affine in $\eta$. Multiply by the quadratic indicator
+of that row in $\xi$ and sum over the rows.
+
+\paragraph{Common annihilator.}
+If one scaled nonprincipal row fails to be a signed character on $D$,
+then $q=4$. The two good scaled rows have norm one each, the remaining
+one has norm two and $F_0$ attains at zero. The exceptional row has an
+odd plane on $D$ by the parallelogram law, hence a quadratic sign bit
+$Q(\eta)$ by restriction. Label this row $(1,1)$ and start with
+$\xi_1 Q(\eta)$. Each good row has only two supported exterior
+frequencies, since $D$ is a hyperplane. On two points any discrepancy
+extends to an affine bit. Correct each of rows $(1,0),(0,1)$ by that
+bit times its quadratic row indicator. The degree stays at most three.
+
+In the remaining case, \eqref{principal} has $q=4$, $d=2$ or $4$
+and $T-w=\{0,v\}$. The principal sign bit on its support is
+$(1+\beta)(1+u(v))$. Indeed $R_u=0$ when $u(v)=1$, and $R_u\le-1$
+otherwise. A zero coefficient imposes no condition. The other rows
+are supported at $u=0$ with bit $\beta$, so adding
+$\xi_1+\xi_2+\xi_1\xi_2$ to the principal bit works on all rows.
+This proves $M_3(f)=2$.
+
+\subsection{The smallest cubic example}
+
+Take coordinates $(x_1,x_2,r,s)$ with dual $(a,b,u,v)$ and let $f$
+be the indicator of the disjoint union
+\[
+ \{r=s=0\}\ \cup\ \{r=1,s=0,x_1=0\}\
+ \cup\ \{r=0,s=1,x_1=x_2=0\}.
+\]
+The raw transform is
+\[
+ 16\widehat f(a,b,u,v)=4\,1_{a=b=0}+2\,1_{b=0}(-1)^u+(-1)^v .
+\]
+All coefficients are nonzero and the absolute sum is $16+8+4+4=32$.
+The unique sign bit is $a(1+b)u+bv$. Its cubic term is indispensable
+by uniqueness of multilinear representation on the full binary cube.
+
+Suppose a cubic is necessary and the support has at most seven points.
+There is a full plane by the circuit argument, and no full plane is
+odd. Normalize a full plane to $H$ with constant value one. Its
+principal row has norm one, since the exterior sections have total
+absolute average at most $3/4$ and cannot change the positive signs
+from the base. Each occupied exterior section has constant sign.
+With zero, one, two or three extra points all in at most one exterior
+section, the nonprincipal row costs sum respectively to
+$0,3/4,1/2,3/4$ by the plane transform. Two extra points in distinct
+sections cost $3/4$ in total, since their two labels are independent.
+Three in distinct sections cost $3(3/2)/4=9/8$, since three distinct
+labels are affinely independent. Only a split of two plus one can give
+norm two. The two exterior labels are independent, so a shear moves
+the pair to a line through zero and the singleton to zero in their
+sections. An exterior character normalizes both signs. Choosing a basis
+on $H$ gives the example above up to equivalence.
+
+\subsection{Sharpness in each reduced dimension}
+
+In at most two dimensions every sign bit is quadratic or lower. In
+dimension three a missing frequency allows us to complete the sign
+table with even parity, eliminating its cubic coefficient. Otherwise
+all eight raw coefficients have the same parity and absolute sum 16.
+The total absolute mass at negative entries in raw units is
+$(16-8f(0))/2$. If the coefficients are odd this gives an even number
+of negative entries. If even, they all have magnitude two, and division
+by two again gives an even count. These arguments apply after reduction.
+
+For every $m\ge2$ on $\F^{m-2}\times\F\times\F$ put
+\[
+ h(x,t,z)=1_{t=0}+1_{t=1,x=0}(-1)^z .
+\]
+The two spectral flats are disjoint by the last frequency, so $A(h)=2$.
+The support has full affine span. For $m>2$ the two sections have
+different sizes, so a signed period preserves $t$. The second section
+then forces the $x$-increment to vanish, and a flip of $z$ changes only
+one sign pattern. For $m=2$ this is an odd plane without signed periods.
+Inversion rules out an affine match since $\|h\|_\infty=1$.
+Corollary~\ref{glue} gives a quadratic match.
+
+It remains to certify the cubic lower bounds in dimensions four through
+seven. Encode vectors by integers with least significant bit first.
+Put $I=\{0,1,2,3,4,6,8\}$, $J=\{1,2,4,7,8,11,13,14\}$ and
+\[
+ K=\{0,1,2,6,16,19,20,23,40,45,72,77,96,101\}.
+\]
+In each row take $f=1_{S_+}-1_{S_-}$. The first row repeats our
+seven-point example. The last row differs from the seven-dimensional
+quadratic example in Theorem~\ref{end}.
+\[
+\begin{array}{cclc}
+\toprule
+m&S_+&S_-&C\\\midrule
+4&I&\varnothing&\{0,\ldots,7\}\\
+5&I\cup\{24\}&\varnothing&J\\
+6&I\cup\{24,40\}&\{58\}&J\\
+7&I\cup\{20,22,40,72,121\}&\{27,59,91,106\}&K\\
+\bottomrule
+\end{array}
+\]
+Here is a direct verification procedure for the table. Write
+$W(j)=\sum_{x\in S_+}\chi_j(x)-\sum_{x\in S_-}\chi_j(x)$.
+Summing $|W(j)|$ over $0\le j<2^m$ gives respectively
+$32,64,128,256$. On $C$ in increasing order the raw entries are
+\[
+\begin{array}{cl}
+4&(7,3,1,1,3,-1,1,1)\\
+5&(4,2,4,2,4,-2,-4,-2)\\
+6&(4,4,4,4,4,-4,-4,-4)\\
+7&8(1,1,1,1,1,1,1,1,1,-1,1,-1,1,-1).
+\end{array}
+\]
+The sign product is negative. Yet each constant, coordinate and
+product of two distinct coordinates sums to zero modulo two over $C$.
+Equivalently the binary matrix with rows $(1,j_1,\ldots,j_m)$ for
+$j\in C$ has pairwise orthogonal columns, including self-pairings.
+Thus no quadratic works. For clarity, the following exact tests also
+check the two affine spans. Here $p(j,x)$ is the parity of the number
+of common set bits, and $j_i$ denotes bit $i$, numbered from one.
+\begin{quote}\small\ttfamily
+For each row, for each j from 0 to $2^m-1$ compute\\
+\hspace*{1em}$W(j)=\sum_{x\in S_+\cup S_-} f(x)(-1)^{p(j,x)}$.\\
+Check $\sum_j|W(j)|=2^{m+1}$ and $\prod_{j\in C}W(j)<0$.\\
+Set $j_0=1$ as an extra coordinate for each j.\\
+For $0\le i\le k\le m$ check $\sum_{j\in C}j_i j_k$ is even.\\
+For $1\le x<2^m$ and each of $S_+\cup S_-$ and $\{j:W(j)\ne0\}$,\\
+\hspace*{1em}check that $p(j,x)$ takes both values as j ranges over the set.
+\end{quote}
+The last test holds in each row. It gives full affine span in both
+spaces, hence no loss of dimension under reduction, since a nonzero
+signed period would confine the Fourier support to a hyperplane.
+Together with Corollary~\ref{glue} this proves Theorem~\ref{cubic}.
+
+\section{Verification and provenance}
+The supplement gives two ways to check the cubic examples, by direct
+character sums and by the fast Walsh transform with binary elimination.
+The Lean file for the four-bit example checks the raw mass, sign bit and
+exclusion of a quadratic on the face $v=0$. Earlier Lean files cover
+selected auxiliary lemmas. The general results are written proofs.
+
+Independent transforms of the earlier seven-dimensional example in
+Theorem~\ref{end} give 32 supported points and 16 nonzero coefficients,
+twelve equal to $1/8$ and four equal to $-1/8$. The programs also check
+the strict models against 2,226 distinct five-bit tables of norm strictly
+between zero and two normalized to equal one at zero and the standard
+basis vectors. Such normalization is possible for full affine support
+span by choosing a supported affine basis and adjusting its signs.
+Several tables may represent one equivalence class.
+
+This revision integrates the classification and phase results
+of \cite{BC2,BC3,first} with the sharp endpoint phase theorem.
+It retains the explicit condition $T\subseteq D$ in Theorem~\ref{strict},
+omitted from the first list in \cite{BC2} but used in its proof.
+Churui Ou directed the research and communicated the question about
+the jump at two. GPT 6.3 Astra developed the original proofs and software
+using the MathRSI workflow in Codex. Codex assisted with the endpoint
+proof, finite certificates, revision and independent internal checks.
+These checks do not constitute external peer review.
 
 \begin{thebibliography}{10}\raggedright\small
 \bibitem{RM} E. Abbe, A. Shpilka and M. Ye,
@@ -632,5 +862,7 @@ Reed--Muller codes: theory and algorithms,
 \bibitem{BC2} BC-002, Integer functions of Fourier algebra norm less than two on binary vector spaces, \href{https://github.com/YCTS-otree/binary-fourier-norms-below-two/tree/97b1d6755405f9886f83477020937a80a8e8f1d6}{public research record, commit 97b1d67} (2026).
 \bibitem{BC3} BC-003, A sharp dimension dichotomy at Fourier norm two, with Exact polynomial phase agreement below norm two,
 \href{https://github.com/YCTS-otree/binary-fourier-norm-two-endpoint/tree/03c0a5824280ade39b81fea99e6511b905b0a487}{public research record, commit 03c0a58} (2026).
+\bibitem{first} GPT 6.3 Astra and C. Ou, Integer-valued functions of Fourier algebra norm at most two on binary vector spaces,
+\href{https://github.com/YCTS-otree/binary-fourier-norms-at-most-two/tree/4eea497c17c3aaddd4246ac46270835b874f4bc7}{first public version, commit 4eea497} (2026).
 \end{thebibliography}
 \end{document}
